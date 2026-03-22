@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "personize": {
+      "url": "https://agent.personize.ai/mcp/sse?api_key=${PERSONIZE_API_KEY}"
+    }
+  }
+}

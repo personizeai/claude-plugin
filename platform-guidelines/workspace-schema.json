@@ -1,0 +1,180 @@
+{
+  "id": "col_shared_workspace",
+  "name": "Shared Workspace",
+  "description": "Unified workspace for entity collaboration, agent coordination, and operational memory. Used for contacts, companies, deals, user self-workspaces, and org-wide state. Multiple agents and humans contribute to the same record \u2014 the record IS the coordination. Non-deletable system collection.",
+  "lockedProperties": true,
+  "properties": [
+    {
+      "systemName": "context",
+      "type": "text",
+      "description": "The current-state summary for this record. This is the 'start here' for anyone engaging with this entity \u2014 what's happening right now, what matters most, and what to do next. Written as a concise narrative (1-3 paragraphs). REPLACES the previous context on each update \u2014 this is a living summary, not a history. Content that describes the overall situation, status assessment, active priorities, or recommended next actions belongs here. NOT for individual events (use Updates), NOT for action items (use Tasks), NOT for problems (use Issues), NOT for point-in-time observations or analysis (use Notes).\n\nExample: 'At-risk account. Usage declined 40% since February, champion Jake transitioning in April, no identified successor. QBR prep needed urgently. Priority: retain before June renewal.'\n\nExample for self-workspace: 'Active projects: manufacturing email sequence (deployed, running weekly), healthcare pipeline (planning phase). Pending: review March campaign results by April 5. HubSpot sync healthy.'",
+      "autoSystem": true,
+      "tags": [
+        "workspace",
+        "context",
+        "working-memory",
+        "summary",
+        "current-state"
+      ],
+      "propertyName": "Context",
+      "update": true
+    },
+    {
+      "systemName": "updates",
+      "type": "array",
+      "description": "Chronological timeline of what happened \u2014 actions taken, changes observed, milestones reached. Each entry records a specific event at a specific time. This is the audit trail that keeps all participants aware of what others have done. APPEND ONLY \u2014 never modify or delete entries. Content about something that happened (sent an email, had a call, deployed a pipeline, updated a property, completed a task) belongs here. NOT for things that need to happen (use Tasks), NOT for ongoing problems (use Issues), NOT for knowledge or analysis (use Notes).\n\nEntry structure: { author: string, type: 'observation' | 'action' | 'change' | 'milestone', summary: string, details?: string, timestamp: ISO 8601 }\n\nExample: { author: 'claude', type: 'action', summary: 'Sent follow-up email re: SOC2 timeline', details: 'Subject: Quick check on your Q2 timeline. Used case-study CTA.', timestamp: '2026-03-22T14:30:00Z' }\n\nExample: { author: 'product-agent', type: 'observation', summary: 'Login frequency dropped 40% in last 30 days', timestamp: '2026-03-20T09:00:00Z' }",
+      "autoSystem": true,
+      "update": false,
+      "tags": [
+        "workspace",
+        "timeline",
+        "immutable",
+        "audit-trail",
+        "history"
+      ],
+      "propertyName": "Updates"
+    },
+    {
+      "systemName": "tasks",
+      "type": "array",
+      "description": "Action items that someone needs to do. Each task has an owner, a priority, and a status that progresses from pending to done. Tasks are the work queue \u2014 what needs to happen next and who is responsible. Content about scheduling a call, sending an email, reviewing something, building something, or any future action with an assignable owner belongs here. NOT for things that already happened (use Updates), NOT for observations or knowledge (use Notes), NOT for problems without a clear action (use Issues).\n\nEntry structure: { title: string, description: string, status: 'pending' | 'in_progress' | 'done' | 'cancelled', owner: string, createdBy: string, priority: 'low' | 'medium' | 'high' | 'urgent', dueDate?: ISO 8601, outcome?: string }\n\nExample: { title: 'Schedule QBR prep call', description: 'Usage dropped 30% \u2014 understand why before renewal', status: 'pending', owner: 'account-manager', createdBy: 'cs-agent', priority: 'high', dueDate: '2026-04-01' }\n\nExample: { title: 'Review March email campaign results', description: 'Check reply rates for manufacturing sequence', status: 'pending', owner: 'hamed', createdBy: 'claude', priority: 'medium', dueDate: '2026-04-05' }",
+      "autoSystem": true,
+      "update": true,
+      "tags": [
+        "workspace",
+        "action",
+        "operational",
+        "assignable",
+        "status-tracking"
+      ],
+      "propertyName": "Tasks"
+    },
+    {
+      "systemName": "notes",
+      "type": "array",
+      "description": "Knowledge, observations, analysis, ideas, and reference information from any contributor. Notes capture what someone knows, thinks, or discovered \u2014 they are the knowledge base. APPEND ONLY \u2014 notes are permanent records of understanding at a point in time. Content that shares an observation, analysis, idea, question, reference, or learning belongs here. NOT for things to do (use Tasks), NOT for problems or risks (use Issues), NOT for what happened (use Updates), NOT for formal choices (use Decisions).\n\nEntry structure: { author: string, content: string, category: 'observation' | 'analysis' | 'idea' | 'reference' | 'question', timestamp: ISO 8601 }\n\nExample: { author: 'product-agent', content: 'Team feature adopted in Q4 shows zero usage since February \u2014 possible training gap or feature-market mismatch', category: 'observation', timestamp: '2026-03-20' }\n\nExample: { author: 'claude', content: 'Manufacturing contacts respond 3x better to case-study CTAs than demo CTAs based on March campaign data', category: 'analysis', timestamp: '2026-03-22' }",
+      "autoSystem": true,
+      "update": false,
+      "tags": [
+        "workspace",
+        "knowledge",
+        "immutable",
+        "observations",
+        "insights"
+      ],
+      "propertyName": "Notes"
+    },
+    {
+      "systemName": "issues",
+      "type": "array",
+      "description": "Problems, blockers, risks, and concerns that need attention or resolution. Issues have severity levels and progress from open to resolved. Content about something going wrong, a risk that might materialize, a blocker preventing progress, or a concern that needs investigation belongs here. Critical severity is an implicit escalation. NOT for tasks to complete (use Tasks \u2014 issues describe problems, tasks describe actions), NOT for observations without urgency (use Notes), NOT for things that already happened (use Updates).\n\nEntry structure: { title: string, description: string, severity: 'low' | 'medium' | 'high' | 'critical', status: 'open' | 'investigating' | 'resolved' | 'dismissed', raisedBy: string, resolvedBy?: string, resolution?: string, timestamp: ISO 8601 }\n\nExample: { title: 'Champion going on parental leave', description: 'Jake leaving in April. No identified successor. Risk of deal stalling.', severity: 'high', status: 'open', raisedBy: 'sales-agent', timestamp: '2026-03-15' }\n\nExample: { title: 'HubSpot sync lag detected', description: 'New contacts from March 20 not yet in Personize. 2-day delay.', severity: 'medium', status: 'investigating', raisedBy: 'claude', timestamp: '2026-03-22' }",
+      "autoSystem": true,
+      "update": true,
+      "tags": [
+        "workspace",
+        "risk",
+        "operational",
+        "problems",
+        "blockers",
+        "escalation"
+      ],
+      "propertyName": "Issues"
+    },
+    {
+      "systemName": "decisions",
+      "type": "array",
+      "description": "Record of choices made with full reasoning \u2014 the explainability layer. Decisions capture what was decided, why, what alternatives were considered, and who approved. APPEND ONLY \u2014 decisions are historical record. If a decision is reversed, add a new decision entry explaining why. Content about choosing between options, approving an approach, setting a strategy, or committing to a direction belongs here. NOT for observations (use Notes), NOT for actions to take (use Tasks), NOT for problems (use Issues).\n\nEntry structure: { question: string, decision: string, reasoning: string, alternatives?: string[], confidence: 'low' | 'medium' | 'high', autonomous: boolean, approvedBy?: string, timestamp: ISO 8601 }\n\nExample: { question: 'Email sequence spacing for manufacturing contacts', decision: 'Use 7-day spacing, not 5-day', reasoning: 'User said their audience needs more time between touches. Industry benchmarks support 7-10 day gaps for manufacturing.', alternatives: ['5-day spacing', '10-day spacing'], confidence: 'high', autonomous: false, approvedBy: 'hamed', timestamp: '2026-03-22' }\n\nExample: { question: 'Which CTA style for cold outreach', decision: 'Case-study CTA over demo CTA', reasoning: '32% reply rate vs 12% from March campaign data', alternatives: ['demo CTA', 'question CTA'], confidence: 'high', autonomous: true, timestamp: '2026-03-22' }",
+      "autoSystem": true,
+      "update": false,
+      "tags": [
+        "workspace",
+        "explainability",
+        "governance",
+        "immutable",
+        "strategy",
+        "choices"
+      ],
+      "propertyName": "Decisions"
+    },
+    {
+      "systemName": "messages_sent",
+      "type": "array",
+      "description": "Record of outbound communications \u2014 emails, Slack messages, SMS, and other messages sent to or about this entity. This is the communication audit trail. APPEND ONLY \u2014 communication history must never be altered. Content about sending an email, posting a Slack message, sending an SMS, or any outbound communication belongs here. NOT for received messages or inbound communications (use Notes or Updates), NOT for draft content (use Tasks until sent).\n\nEntry structure: { channel: 'email' | 'slack' | 'sms' | 'push' | 'in_app' | 'webhook', recipient: string, subject?: string, summary: string, sentAt: ISO 8601, triggeredBy: string, status: 'sent' | 'failed' | 'scheduled' }\n\nExample: { channel: 'email', recipient: 'sarah@meridian.com', subject: 'Quick check on your Q2 timeline', summary: 'Follow-up referencing SOC2 evaluation. Case-study CTA: 15-min call.', sentAt: '2026-03-22T14:30:00Z', triggeredBy: 'claude', status: 'sent' }\n\nExample: { channel: 'slack', recipient: '#account-meridian', summary: 'Posted usage decline alert and recommended QBR prep', sentAt: '2026-03-22T15:00:00Z', triggeredBy: 'cs-health-agent', status: 'sent' }",
+      "autoSystem": true,
+      "update": false,
+      "tags": [
+        "workspace",
+        "communication",
+        "audit",
+        "immutable",
+        "outbound",
+        "email",
+        "messages"
+      ],
+      "propertyName": "Messages Sent"
+    },
+    {
+      "systemName": "monitors",
+      "type": "array",
+      "description": "Persistent conditions to watch for \u2014 things to check on every agent cycle or on a schedule. Monitors are proactive watchers: they describe WHAT to look for, WHY it matters, and WHAT TO DO when the condition triggers. Status is updated on each check. Content about watching for a threshold, detecting a change, scheduling a periodic check, or alerting on absence of expected activity belongs here. NOT for one-time tasks (use Tasks), NOT for already-detected problems (use Issues), NOT for past events (use Updates).\n\nEntry structure: { target: string, description: string, type: 'threshold' | 'change_detection' | 'schedule' | 'absence', frequency: 'every_pulse' | 'daily' | 'weekly', action: 'notify' | 'escalate' | 'auto_act', status: 'active' | 'paused' | 'retired', createdBy: string, lastChecked?: ISO 8601, lastResult?: 'ok' | 'triggered' | 'error' }\n\nExample: { target: 'Login frequency for sarah@meridian.com', description: 'Alert if drops below 3 logins/week \u2014 early churn signal', type: 'threshold', frequency: 'weekly', action: 'escalate', status: 'active', createdBy: 'cs-health-agent' }\n\nExample: { target: 'HubSpot sync freshness', description: 'Check that latest sync is within 24 hours', type: 'absence', frequency: 'daily', action: 'notify', status: 'active', createdBy: 'claude' }",
+      "autoSystem": true,
+      "update": true,
+      "tags": [
+        "workspace",
+        "proactive",
+        "monitoring",
+        "operational",
+        "watchdog",
+        "automation"
+      ],
+      "propertyName": "Monitors"
+    },
+    {
+      "systemName": "alerts",
+      "type": "array",
+      "description": "Notifications requiring human attention \u2014 things a monitor or agent detected that someone needs to see and act on. Alerts flow from monitors, agent observations, or system events to human awareness. They have severity and progress from open to acknowledged to resolved. Content about anomalies detected, thresholds crossed, reminders triggered, escalations from monitors, or opportunities spotted belongs here. NOT for the monitoring rules themselves (use Monitors), NOT for human-assigned work (use Tasks), NOT for known ongoing problems (use Issues \u2014 alerts are signals, issues are diagnosed problems).\n\nEntry structure: { title: string, severity: 'info' | 'warning' | 'critical', category: 'anomaly' | 'threshold' | 'reminder' | 'escalation' | 'opportunity', message: string, targetAudience: 'user' | 'team' | 'manager', status: 'open' | 'acknowledged' | 'resolved' | 'dismissed', acknowledgedBy?: string, resolvedAt?: ISO 8601, timestamp: ISO 8601 }\n\nExample: { title: 'Usage drop detected: Meridian Health', severity: 'warning', category: 'anomaly', message: 'Login frequency dropped 40% week-over-week. Renewal in 3 months.', targetAudience: 'user', status: 'open', timestamp: '2026-03-20' }\n\nExample: { title: 'Campaign reply rate exceeding benchmark', severity: 'info', category: 'opportunity', message: 'Manufacturing sequence at 32% reply rate (benchmark: 12%). Consider expanding.', targetAudience: 'team', status: 'open', timestamp: '2026-03-22' }",
+      "autoSystem": true,
+      "update": true,
+      "tags": [
+        "workspace",
+        "notification",
+        "escalation",
+        "operational",
+        "attention",
+        "signals"
+      ],
+      "propertyName": "Alerts"
+    },
+    {
+      "systemName": "reports",
+      "type": "array",
+      "description": "Periodic summaries and analysis generated from workspace activity \u2014 the reporting layer. Reports are snapshots in time that synthesize activity, results, and recommendations. APPEND ONLY \u2014 reports are historical documents. Content that summarizes a period of activity, analyzes campaign results, provides a status report, or synthesizes findings into recommendations belongs here. NOT for real-time observations (use Notes), NOT for the current state (use Context), NOT for individual events (use Updates).\n\nEntry structure: { title: string, content: string (markdown), period?: string, generatedBy: string, audience: string, highlights?: string[], timestamp: ISO 8601 }\n\nExample: { title: 'Manufacturing Outreach \u2014 Week 1 Report', content: '## Results\\n47 contacts, 15 replies (32%)...', period: 'week of 2026-03-15', generatedBy: 'claude', audience: 'sales-team', highlights: ['32% reply rate', 'Case-study CTAs outperform 3:1', 'Healthcare-adjacent companies most responsive'], timestamp: '2026-03-22' }\n\nExample: { title: 'Q1 Pipeline Health Summary', content: '## Overview\\n12 active deals, 3 at-risk...', period: 'Q1 2026', generatedBy: 'claude', audience: 'leadership', highlights: ['3 accounts at-risk', '47 new manufacturing leads', '$2.1M pipeline value'], timestamp: '2026-04-01' }",
+      "autoSystem": true,
+      "update": false,
+      "tags": [
+        "workspace",
+        "reporting",
+        "summary",
+        "immutable",
+        "analysis",
+        "periodic"
+      ],
+      "propertyName": "Reports"
+    },
+    {
+      "systemName": "participants",
+      "type": "array",
+      "description": "Registry of all agents, humans, and systems contributing to this workspace \u2014 the team roster. Participants are updated when they join, leave, or change roles. Knowing who is involved enables coordination (who to notify), accountability (who did what), and coverage (what roles are missing). Content about who is working on this entity, what their role is, when they were last active, or changes in team composition belongs here. NOT for what people did (use Updates), NOT for what people know (use Notes).\n\nEntry structure: { participantId: string, type: 'agent' | 'human' | 'system', role: 'owner' | 'contributor' | 'observer' | 'approver', scope: string, lastActive?: ISO 8601, status: 'active' | 'paused' | 'retired' }\n\nExample: { participantId: 'cs-health-agent', type: 'agent', role: 'contributor', scope: 'Usage monitoring and churn risk detection', status: 'active', lastActive: '2026-03-22' }\n\nExample: { participantId: 'hamed', type: 'human', role: 'owner', scope: 'Account strategy and approvals', status: 'active', lastActive: '2026-03-22' }",
+      "autoSystem": true,
+      "update": true,
+      "tags": [
+        "workspace",
+        "team",
+        "coordination",
+        "roster",
+        "attribution"
+      ],
+      "propertyName": "Participants"
+    }
+  ]
+}

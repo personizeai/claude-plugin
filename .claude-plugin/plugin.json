@@ -1,0 +1,10 @@
+{
+  "name": "personize",
+  "version": "2.2.0",
+  "description": "AI customer memory, governance, and workspace coordination via Personize. Gives Claude persistent knowledge about contacts, companies, and deals — with organizational rules enforced and multi-agent collaboration built in.",
+  "description_long": "Three-tier integration: MCP tools for interactive single-entity work (16 tools including search, similar records, and segmentation), CLI for batch operations and schema discovery (@personize/cli), SDK for custom product code (@personize/sdk). Supports the patient-chart workspace pattern where multiple agents and humans collaborate on the same entity. Governance ensures every AI output follows your brand voice, ICPs, and compliance rules. The learning loop makes the system smarter over time.",
+  "author": "Personize Technologies Limited",
+  "homepage": "https://personize.ai",
+  "repository": "https://github.com/personizeai/claude-plugin",
+  "license": "MIT"
+}

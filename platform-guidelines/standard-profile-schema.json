@@ -1,0 +1,295 @@
+{
+  "id": "col_standard_profile",
+  "name": "Standard Profile",
+  "description": "Core identity and profile data for every record \u2014 contacts, companies, users, and custom entities. This is the 'who is this' collection. Consistent property names across all organizations enable portable scripts, cross-org patterns, and reliable SDK code. Non-deletable system collection.",
+  "lockedProperties": true,
+  "properties": [
+    {
+      "systemName": "full_name",
+      "type": "text",
+      "description": "The person's complete name as they use it professionally. For contacts and users: first and last name combined (e.g., 'Sarah Chen', 'Hamed Taheri'). For companies: the legal or commonly used company name (e.g., 'Personize Technologies', 'Meridian Health'). Extract from introductions, email signatures, LinkedIn profiles, or any content that identifies the entity by name. NOT a nickname, NOT a username, NOT an email prefix \u2014 the full professional name.\n\nExample (contact): 'Sarah Chen'\nExample (company): 'Meridian Health Systems'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "identity",
+        "name"
+      ],
+      "propertyName": "Full Name",
+      "update": true
+    },
+    {
+      "systemName": "first_name",
+      "type": "text",
+      "description": "The person's first/given name, used for personalized greetings and outbound messaging. Extract from how the person introduces themselves or how colleagues address them. For companies: leave empty. NOT a title (Dr., Mr.), NOT a middle name \u2014 just the first name as used in conversation.\n\nExample: 'Sarah'\nExample: 'Hamed'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "identity",
+        "personalization"
+      ],
+      "propertyName": "First Name",
+      "update": true
+    },
+    {
+      "systemName": "last_name",
+      "type": "text",
+      "description": "The person's last/family name. Used with first name for formal addressing and record matching. For companies: leave empty.\n\nExample: 'Chen'\nExample: 'Taheri'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "identity"
+      ],
+      "propertyName": "Last Name",
+      "update": true
+    },
+    {
+      "systemName": "job_title",
+      "type": "text",
+      "description": "The person's current role or position at their organization. Extract from email signatures, LinkedIn profiles, introductions, or any context where someone's role is mentioned. Should reflect the actual title used (e.g., 'VP of Operations', 'Head of Marketing', 'Co-Founder & CTO'), not a generic label. For companies: leave empty. Updates when the person changes roles \u2014 the latest title replaces the previous one.\n\nExample: 'VP of Operations'\nExample: 'Head of Revenue Operations'\nExample: 'Co-Founder & CTO'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "role",
+        "professional",
+        "qualification"
+      ],
+      "propertyName": "Job Title",
+      "update": true
+    },
+    {
+      "systemName": "department",
+      "type": "text",
+      "description": "The organizational department or function this person works in. Used for routing (sales team handles sales contacts, CS handles CS contacts) and for understanding who influences buying decisions. Extract from context about team structure or org charts. NOT the company division \u2014 the functional area.\n\nExample: 'Sales'\nExample: 'Engineering'\nExample: 'Customer Success'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "organizational",
+        "routing"
+      ],
+      "propertyName": "Department",
+      "update": true
+    },
+    {
+      "systemName": "company",
+      "type": "text",
+      "description": "The name of the organization this person works at. For contact records, this links the person to their company. For company records, this is the company's own name (same as Full Name). Extract from email domains, introductions, signatures, LinkedIn profiles, or any mention of where someone works. Should be the commonly used name, not a legal variant (e.g., 'Stripe' not 'Stripe, Inc.').\n\nExample: 'Meridian Health'\nExample: 'Personize Technologies'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "organization",
+        "company",
+        "affiliation"
+      ],
+      "propertyName": "Company",
+      "update": true
+    },
+    {
+      "systemName": "industry",
+      "type": "text",
+      "description": "The industry or sector the person's company operates in. Critical for ICP matching, segmentation, and personalization. Extract from company descriptions, website content, product descriptions, or any context that describes what the business does. Use standard industry labels where possible (e.g., 'B2B SaaS', 'Healthcare Technology', 'Financial Services', 'Manufacturing'). NOT a product category \u2014 the business sector.\n\nExample: 'Healthcare Technology'\nExample: 'B2B SaaS'\nExample: 'Manufacturing \u2014 Industrial Automation'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "company",
+        "icp",
+        "segmentation"
+      ],
+      "propertyName": "Industry",
+      "update": true
+    },
+    {
+      "systemName": "company_size",
+      "type": "text",
+      "description": "Approximate employee count or size range for the person's company. Used for ICP tier matching and segmentation. Extract from LinkedIn company pages, funding announcements, job postings volume, or direct mentions. Prefer ranges when exact count is unknown (e.g., '100-500 employees'). NOT revenue \u2014 that's a separate field.\n\nExample: '200 employees'\nExample: '100-500 employees'\nExample: '2,000+ employees'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "company",
+        "icp",
+        "segmentation",
+        "size"
+      ],
+      "propertyName": "Company Size",
+      "update": true
+    },
+    {
+      "systemName": "location",
+      "type": "text",
+      "description": "Geographic location \u2014 city, state/province, country. For contacts: where the person is based. For companies: headquarters or primary office location. Used for timezone inference, regional targeting, and compliance (GDPR for EU contacts). Extract from LinkedIn profiles, email signatures, office addresses, or any geographic reference.\n\nExample: 'San Francisco, CA'\nExample: 'London, UK'\nExample: 'Vancouver, BC, Canada'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "geography",
+        "timezone",
+        "compliance"
+      ],
+      "propertyName": "Location",
+      "update": true
+    },
+    {
+      "systemName": "timezone",
+      "type": "text",
+      "description": "The entity's timezone, used for scheduling, send-time optimization, and meeting coordination. Infer from Location if not explicitly stated. Store as IANA timezone name or common abbreviation.\n\nExample: 'America/Los_Angeles'\nExample: 'PST'\nExample: 'Europe/London'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "scheduling",
+        "timezone"
+      ],
+      "propertyName": "Timezone",
+      "update": true
+    },
+    {
+      "systemName": "email",
+      "type": "text",
+      "description": "Primary email address for this entity. For contacts: their work email. For companies: the main domain or general contact email. This often duplicates the CRM key used for identity resolution, but is stored as a property for display, export, and sync purposes. Extract from signatures, headers, or explicit mentions. NOT a personal email unless no work email exists.\n\nExample: 'sarah@meridian.com'\nExample: 'info@personize.ai'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "identity",
+        "contact-info",
+        "communication"
+      ],
+      "propertyName": "Email",
+      "update": true
+    },
+    {
+      "systemName": "phone",
+      "type": "text",
+      "description": "Primary phone number. Include country code when available. For contacts: direct line or mobile. For companies: main office number. Extract from signatures, contact cards, or direct mentions.\n\nExample: '+1-415-555-0123'\nExample: '+44 20 7123 4567'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "contact-info",
+        "communication"
+      ],
+      "propertyName": "Phone",
+      "update": true
+    },
+    {
+      "systemName": "website",
+      "type": "text",
+      "description": "Primary website URL. For contacts: their personal site or LinkedIn profile URL. For companies: the company website. Used for online research, enrichment, and company lookup via memory_recall_pro with websiteUrl scoping.\n\nExample: 'https://meridian.com'\nExample: 'https://linkedin.com/in/sarahchen'\nExample: 'https://personize.ai'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "identity",
+        "online-presence",
+        "enrichment"
+      ],
+      "propertyName": "Website",
+      "update": true
+    },
+    {
+      "systemName": "linkedin_url",
+      "type": "text",
+      "description": "LinkedIn profile URL for contacts, or LinkedIn company page URL for companies. Primary source for professional background research, mutual connections, and recent activity. Extract from signatures, shared links, or web search results.\n\nExample: 'https://linkedin.com/in/sarahchen'\nExample: 'https://linkedin.com/company/personize'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "online-presence",
+        "enrichment",
+        "social"
+      ],
+      "propertyName": "LinkedIn URL",
+      "update": true
+    },
+    {
+      "systemName": "description",
+      "type": "text",
+      "description": "A brief, factual summary of who this entity is and what they do. For contacts: their professional background, expertise, and what makes them relevant (2-3 sentences). For companies: what the company does, who they serve, and their market position (2-3 sentences). Written as a factual profile, not marketing copy. Updated as understanding deepens. NOT the current-state workspace context \u2014 this describes the entity itself, not what's happening with them right now.\n\nExample (contact): 'VP of Operations at Meridian Health. 15 years in healthcare IT. Led the SOC2 certification at her previous company. Evaluating infrastructure vendors for compliance.'\n\nExample (company): 'AI personalization and customer intelligence platform. B2B SaaS serving mid-market and enterprise. Founded 2024, based in Vancouver. Focus on governed memory for multi-agent workflows.'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "summary",
+        "background",
+        "enrichment"
+      ],
+      "propertyName": "Description",
+      "update": true
+    },
+    {
+      "systemName": "tags",
+      "type": "array",
+      "description": "User-defined labels for categorization, filtering, and segmentation. Tags are the primary mechanism for grouping entities into lists, campaigns, and cohorts. Each tag is a simple string. Use for source tracking (e.g., 'source:hubspot'), campaign membership (e.g., 'webinar-march-2026'), segments (e.g., 'icp-tier-1'), and ad-hoc grouping. Tags can be added (push) or removed (remove) \u2014 they accumulate over time but can be cleaned up. NOT for lifecycle stages like Lead/MQL/SQL/Customer (use Lifecycle Stage) \u2014 tags are for grouping, not pipeline position.\n\nExample: ['source:hubspot', 'icp-tier-1', 'webinar-march-2026', 'manufacturing']\nExample: ['source:manual', 'prospect', 'enterprise']",
+      "autoSystem": true,
+      "update": true,
+      "tags": [
+        "profile",
+        "categorization",
+        "segmentation",
+        "filtering",
+        "campaigns"
+      ],
+      "propertyName": "Tags"
+    },
+    {
+      "systemName": "lifecycle_stage",
+      "type": "options",
+      "description": "Where this entity is in the customer lifecycle \u2014 from first awareness through active customer to churned. Used for pipeline reporting, outbound targeting, and workflow routing. Standard stages: Lead, MQL, SQL, Opportunity, Customer, Churned, Partner, Other. Select the single most accurate stage. Progresses forward (Lead \u2192 MQL \u2192 SQL \u2192 Opportunity \u2192 Customer) and can regress (Customer \u2192 Churned).\n\nExample: 'SQL'\nExample: 'Customer'\nExample: 'Lead'",
+      "autoSystem": true,
+      "options": [
+        "Lead",
+        "MQL",
+        "SQL",
+        "Opportunity",
+        "Customer",
+        "Churned",
+        "Partner",
+        "Other"
+      ],
+      "tags": [
+        "profile",
+        "pipeline",
+        "lifecycle",
+        "segmentation",
+        "reporting"
+      ],
+      "propertyName": "Lifecycle Stage",
+      "update": true
+    },
+    {
+      "systemName": "source",
+      "type": "text",
+      "description": "How this entity entered the system \u2014 the original acquisition channel or data source. Set once at creation, typically not updated. Used for attribution reporting and source-quality analysis. NOT the same as Tags (which can have multiple source-related tags) \u2014 this is the single primary origin.\n\nExample: 'HubSpot Import'\nExample: 'Webinar Registration'\nExample: 'Manual Entry'\nExample: 'Apollo Enrichment'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "attribution",
+        "acquisition"
+      ],
+      "propertyName": "Source",
+      "update": true
+    },
+    {
+      "systemName": "annual_revenue",
+      "type": "number",
+      "description": "Estimated annual revenue in USD for the entity's company. For contacts: their company's revenue. For company records: the company's own revenue. Used for ICP tier matching and deal sizing. Extract from funding announcements, company profiles, or direct mentions. Store as a number (e.g., 5000000 for $5M). NOT deal value \u2014 this is the company's total revenue, not what they might pay you.\n\nExample: 5000000\nExample: 50000000",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "company",
+        "financial",
+        "icp",
+        "segmentation"
+      ],
+      "propertyName": "Annual Revenue",
+      "update": true
+    },
+    {
+      "systemName": "communication_preferences",
+      "type": "text",
+      "description": "How this person prefers to be contacted \u2014 channel preferences, timing, formality, and any stated communication rules. Used to personalize outreach channel and tone. Extract from direct statements ('I prefer email over calls'), observed patterns, or explicit requests. For companies: the company's preferred contact channels.\n\nExample: 'Prefers email over calls. Best reached Tuesday-Thursday mornings. Formal tone.'\nExample: 'Slack for quick questions, email for proposals. No cold calls.'\nExample: 'Responds fastest on LinkedIn DMs.'",
+      "autoSystem": true,
+      "tags": [
+        "profile",
+        "communication",
+        "personalization",
+        "preferences",
+        "outreach"
+      ],
+      "propertyName": "Communication Preferences",
+      "update": true
+    }
+  ]
+}
